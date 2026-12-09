@@ -13,18 +13,51 @@ An inventory management web application for a bookstore, built with **Node.js, E
 - Node.js (v18+ recommended for `node --watch`)
 - MySQL 8.0+
 
+## Database Schema & Creating Tables
+
+The database uses a **One-to-Many (`1:N`)** relationship between `genres` and `books`:
+- One genre can have many books (`books.genre_id` references `genres.id`).
+- `ON DELETE SET NULL` ensures that deleting a genre keeps its books in the inventory marked as **Uncategorized** (`genre_id = NULL`).
+
+You can create the database and tables manually in MySQL (create `genres` **before** `books`):
+
+```sql
+CREATE DATABASE IF NOT EXISTS bookstore_inventory;
+USE bookstore_inventory;
+
+CREATE TABLE IF NOT EXISTS genres (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  author VARCHAR(150) NOT NULL,
+  isbn VARCHAR(20) UNIQUE,
+  description TEXT,
+  price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
+  stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+  published_year INT,
+  genre_id INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE SET NULL
+);
+```
+
+*(Alternatively, once the database `bookstore_inventory` exists, running `npm run seed` will also create both tables automatically if they do not exist yet.)*
+
 ## Setup & Running Locally
 1. **Install dependencies**:
    ```bash
    npm install
    ```
-2. **Create the MySQL database**:
-   ```sql
-   CREATE DATABASE bookstore_inventory;
-   ```
+2. **Create the MySQL database & tables**:
+   Run the SQL above in MySQL (or at minimum `CREATE DATABASE bookstore_inventory;`).
 3. **Configure environment variables**:
    Copy `.env.example` to `.env` and fill in your MySQL credentials and `ADMIN_PASSWORD`.
-4. **Create tables & seed sample data**:
+4. **Seed sample data** (also creates tables if missing):
    ```bash
    npm run seed
    ```
