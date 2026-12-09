@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+    <main class="container">
+      <div class="detail-card">
+        <h1>404 - Page Not Found</h1>
+        <p class="subtitle"><%= description %></p>
+        <div class="actions" style="margin-top: 1rem;">
+          <a href="/" class="btn">Back to Home</a>
+          <a href="/books" class="btn btn-secondary">Browse Books</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

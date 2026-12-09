@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+    <main class="container">
+      <div class="detail-card">
+        <h1>Something Went Wrong</h1>
+        <div class="error-box" style="margin-top: 1rem;">
+          <p style="margin: 0;"><%= error %></p>
+        </div>
+        <a href="/" class="btn">Go Back Home</a>
+      </div>
+    </main>
+  </body>
+</html>

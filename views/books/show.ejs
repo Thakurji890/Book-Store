@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="detail-card">
+        <div class="page-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <h1><%= book.title %></h1>
+            <p class="subtitle">by <%= book.author %></p>
+          </div>
+          <div class="actions">
+            <a href="/books/<%= book.id %>/edit" class="btn btn-secondary">Edit Book</a>
+            <a href="/books/<%= book.id %>/delete" class="btn btn-danger">Delete Book</a>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <strong>Genre</strong>
+            <% if (book.genre_id) { %>
+              <a href="/genres/<%= book.genre_id %>"><%= book.genre_name %></a>
+            <% } else { %>
+              <span>Uncategorized</span>
+            <% } %>
+          </div>
+          <div class="detail-item">
+            <strong>Price</strong>
+            <span>$<%= Number(book.price).toFixed(2) %></span>
+          </div>
+          <div class="detail-item">
+            <strong>Stock</strong>
+            <span><%= book.stock %></span>
+          </div>
+          <div class="detail-item">
+            <strong>ISBN</strong>
+            <span><%= book.isbn || 'N/A' %></span>
+          </div>
+          <div class="detail-item">
+            <strong>Published Year</strong>
+            <span><%= book.published_year || 'N/A' %></span>
+          </div>
+        </div>
+
+        <h3>Description</h3>
+        <p><%= book.description || 'No description provided.' %></p>
+      </div>
+
+      <a href="/books">&larr; Back to All Books</a>
+    </main>
+  </body>
+</html>

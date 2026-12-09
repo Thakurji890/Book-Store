@@ -1,0 +1,20 @@
+{
+  "name": "inventry-application",
+  "version": "1.0.0",
+  "description": "Book Store Inventory Application built with Node.js, Express, EJS, and MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node db/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}

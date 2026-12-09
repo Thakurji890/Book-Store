@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Add New Book</h1>
+        <a href="/books" class="btn btn-secondary">&larr; Back to Books</a>
+      </div>
+
+      <div class="form-card">
+        <% if (errors && errors.length > 0) { %>
+          <div class="error-box">
+            <ul>
+              <% errors.forEach((err) => { %>
+                <li><%= err %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form action="/books/new" method="POST">
+          <%- include('../partials/bookFormFields.ejs') %>
+
+          <div class="actions">
+            <button type="submit" class="btn">Add Book</button>
+            <a href="/books" class="btn btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

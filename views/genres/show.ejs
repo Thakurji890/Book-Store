@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="detail-card">
+        <div class="page-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <h1><%= genre.name %></h1>
+            <p class="subtitle"><%= genre.description || 'No description provided.' %></p>
+          </div>
+          <div class="actions">
+            <a href="/genres/<%= genre.id %>/edit" class="btn btn-secondary">Edit Genre</a>
+            <a href="/genres/<%= genre.id %>/delete" class="btn btn-danger">Delete Genre</a>
+          </div>
+        </div>
+        <span class="badge"><%= books.length %> <%= books.length === 1 ? 'book' : 'books' %> in this genre</span>
+      </div>
+
+      <div class="page-header">
+        <h2>Books in <%= genre.name %></h2>
+        <a href="/books/new" class="btn">+ Add Book</a>
+      </div>
+
+      <% if (books.length === 0) { %>
+        <div class="empty-state">
+          <p>No books in this genre yet.</p>
+        </div>
+      <% } else { %>
+        <div class="card-grid">
+          <% books.forEach((book) => { %>
+            <article class="card">
+              <div>
+                <h3><a href="/books/<%= book.id %>"><%= book.title %></a></h3>
+                <p class="card-meta">by <%= book.author %></p>
+              </div>
+              <div class="actions" style="justify-content: space-between;">
+                <strong>$<%= Number(book.price).toFixed(2) %></strong>
+                <span class="badge <%= book.stock <= 3 ? 'badge-warn' : '' %>">
+                  Stock: <%= book.stock %>
+                </span>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+
+      <p style="margin-top: 1.5rem;">
+        <a href="/genres">&larr; Back to All Genres</a>
+      </p>
+    </main>
+  </body>
+</html>

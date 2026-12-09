@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1>All Books</h1>
+          <p class="subtitle">Showing <%= books.length %> <%= books.length === 1 ? 'book' : 'books' %></p>
+        </div>
+        <a href="/books/new" class="btn">+ Add New Book</a>
+      </div>
+
+      <form action="/books" method="GET" class="filter-bar">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search by title or author..."
+          value="<%= searchQuery %>"
+        />
+        <select name="genre">
+          <option value="">All Genres</option>
+          <option value="uncategorized" <%= genreFilter === 'uncategorized' ? 'selected' : '' %>>
+            Uncategorized
+          </option>
+          <% genres.forEach((genre) => { %>
+            <option
+              value="<%= genre.id %>"
+              <%= String(genreFilter) === String(genre.id) ? 'selected' : '' %>
+            >
+              <%= genre.name %>
+            </option>
+          <% }); %>
+        </select>
+        <button type="submit" class="btn">Filter</button>
+        <% if (searchQuery || genreFilter) { %>
+          <a href="/books" class="btn btn-secondary">Reset</a>
+        <% } %>
+      </form>
+
+      <% if (books.length === 0) { %>
+        <div class="empty-state">
+          <p>No books match your current view.</p>
+        </div>
+      <% } else { %>
+        <div class="card-grid">
+          <% books.forEach((book) => { %>
+            <article class="card">
+              <div>
+                <h2><a href="/books/<%= book.id %>"><%= book.title %></a></h2>
+                <p class="card-meta">by <%= book.author %></p>
+                <p class="card-meta">Genre: <%= book.genre_name || 'Uncategorized' %></p>
+              </div>
+              <div class="actions" style="justify-content: space-between;">
+                <strong>$<%= Number(book.price).toFixed(2) %></strong>
+                <% if (book.stock === 0) { %>
+                  <span class="badge badge-danger">Out of stock</span>
+                <% } else if (book.stock <= 3) { %>
+                  <span class="badge badge-warn">Low (<%= book.stock %>)</span>
+                <% } else { %>
+                  <span class="badge">Stock: <%= book.stock %></span>
+                <% } %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1>Inventory Dashboard</h1>
+          <p class="subtitle">Manage your bookstore catalog, genres, and stock levels.</p>
+        </div>
+        <div class="actions">
+          <a href="/books/new" class="btn">+ Add Book</a>
+          <a href="/genres/new" class="btn btn-secondary">+ Add Genre</a>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Book Titles</span>
+          <span class="stat-value"><%= booksCount %></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Copies in Stock</span>
+          <span class="stat-value"><%= totalStock %></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Genres</span>
+          <span class="stat-value"><%= genresCount %></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Low Stock (&le; 3)</span>
+          <span class="stat-value"><%= lowStockCount %></span>
+        </div>
+      </section>
+
+      <div class="page-header">
+        <h2>Recently Added Books</h2>
+        <a href="/books">View All Books &rarr;</a>
+      </div>
+
+      <% if (!recentBooks || recentBooks.length === 0) { %>
+        <div class="empty-state">
+          <p>No books in inventory yet. Add a book or run <code>npm run seed</code> to load sample data.</p>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Stock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentBooks.forEach((book) => { %>
+                <tr>
+                  <td><a href="/books/<%= book.id %>"><strong><%= book.title %></strong></a></td>
+                  <td><%= book.author %></td>
+                  <td><%= book.genre_name || 'Uncategorized' %></td>
+                  <td>$<%= Number(book.price).toFixed(2) %></td>
+                  <td>
+                    <% if (book.stock === 0) { %>
+                      <span class="badge badge-danger">Out of stock</span>
+                    <% } else if (book.stock <= 3) { %>
+                      <span class="badge badge-warn">Low (<%= book.stock %>)</span>
+                    <% } else { %>
+                      <span class="badge"><%= book.stock %> in stock</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

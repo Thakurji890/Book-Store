@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1>Genres</h1>
+          <p class="subtitle">Browse books organized by category.</p>
+        </div>
+        <a href="/genres/new" class="btn">+ Add New Genre</a>
+      </div>
+
+      <% if (genres.length === 0) { %>
+        <div class="empty-state">
+          <p>No genres found yet. Create your first genre to organize books.</p>
+        </div>
+      <% } else { %>
+        <div class="card-grid">
+          <% genres.forEach((genre) => { %>
+            <article class="card">
+              <div>
+                <h2><a href="/genres/<%= genre.id %>"><%= genre.name %></a></h2>
+                <p class="card-meta"><%= genre.description || 'No description provided.' %></p>
+              </div>
+              <div class="actions" style="justify-content: space-between;">
+                <span class="badge"><%= genre.book_count %> <%= genre.book_count === 1 ? 'book' : 'books' %></span>
+                <a href="/genres/<%= genre.id %>">View &rarr;</a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

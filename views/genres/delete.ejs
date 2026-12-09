@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Delete Genre: <%= genre.name %></h1>
+        <a href="/genres/<%= genre.id %>" class="btn btn-secondary">&larr; Back to Genre</a>
+      </div>
+
+      <div class="form-card">
+        <% if (errors && errors.length > 0) { %>
+          <div class="error-box">
+            <ul>
+              <% errors.forEach((err) => { %>
+                <li><%= err %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <div class="warning-box">
+          <strong>Confirm deletion:</strong>
+          <% if (genre.book_count > 0) { %>
+            This genre currently contains <strong><%= genre.book_count %></strong>
+            <%= genre.book_count === 1 ? 'book' : 'books' %>. Deleting this genre will keep those books in your inventory and mark them as <strong>Uncategorized</strong>.
+          <% } else { %>
+            Are you sure you want to permanently delete the genre <strong><%= genre.name %></strong>?
+          <% } %>
+        </div>
+
+        <form action="/genres/<%= genre.id %>/delete" method="POST">
+          <div class="form-group">
+            <label for="adminPassword">Admin Password (Required to Delete)</label>
+            <input type="password" id="adminPassword" name="adminPassword" required />
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-danger">Confirm Delete Genre</button>
+            <a href="/genres/<%= genre.id %>" class="btn btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
